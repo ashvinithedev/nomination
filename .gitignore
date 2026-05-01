@@ -1,0 +1,21 @@
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Cursor local files
+.cursor/
+
+# .NET build artifacts
+**/bin/
+**/obj/
+
+# Local runtime data
+**/Data/
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log

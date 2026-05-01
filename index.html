@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nomination Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-start: #0f172a;
+      --bg-end: #1d4ed8;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --border: #e2e8f0;
+      --shadow-lg: 0 20px 55px rgba(15, 23, 42, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", Arial, sans-serif;
+      color: var(--text-main);
+      padding: 2.5rem 1rem;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(147, 197, 253, 0.35), transparent 32%),
+        radial-gradient(circle at 85% 10%, rgba(125, 211, 252, 0.35), transparent 28%),
+        linear-gradient(135deg, var(--bg-start), var(--bg-end));
+    }
+
+    .container {
+      width: min(1040px, 100%);
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.2rem;
+    }
+
+    .header-text h1 {
+      margin: 0;
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header-text p {
+      margin: 0.35rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0c4a6e;
+      background: linear-gradient(90deg, #e0f2fe, #dbeafe);
+      border: 1px solid #bae6fd;
+    }
+
+    .nomination-form {
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .entry-grid-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      margin-bottom: 0.9rem;
+    }
+
+    .entry-grid {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .entry-grid th,
+    .entry-grid td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem;
+      min-width: 150px;
+      background: #fff;
+    }
+
+    .entry-grid th {
+      background: #eef4ff;
+      color: #1e3a8a;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .entry-grid td:last-child,
+    .entry-grid th:last-child {
+      min-width: 108px;
+      text-align: center;
+    }
+
+    .entry-input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.58rem 0.68rem;
+      font-size: 0.9rem;
+      outline: none;
+      background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .entry-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .row-btn {
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: none;
+      padding: 0;
+    }
+
+    .row-btn.add {
+      background: #10b981;
+      margin-right: 0.4rem;
+    }
+
+    .row-btn.remove {
+      background: #ef4444;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 0.7rem 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.02);
+      box-shadow: 0 11px 22px rgba(37, 99, 235, 0.35);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.78rem;
+      text-align: left;
+      font-size: 0.94rem;
+      vertical-align: top;
+      min-width: 160px;
+    }
+
+    th {
+      background: linear-gradient(180deg, #eff6ff, #e0ecff);
+      font-weight: 700;
+      color: #1e3a8a;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #f8fbff;
+    }
+
+    tbody tr:hover td {
+      background: #eff6ff;
+    }
+
+    td[contenteditable="true"] {
+      background: transparent;
+      transition: background 0.15s ease;
+    }
+
+    td[contenteditable="true"]:focus {
+      outline: 2px solid var(--primary-soft);
+      outline-offset: -2px;
+      background: #dbeafe;
+    }
+
+    .hint {
+      margin: 0.8rem 0 0;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      display: inline-block;
+      padding: 0.45rem 0.7rem;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .api-status {
+      margin: 0 0 1rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .api-status.ok {
+      background: #ecfdf5;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .api-status.error {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    .upload-section {
+      margin-bottom: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      border: 2px solid #93c5fd;
+      background: linear-gradient(180deg, #f8fbff, #eff6ff);
+    }
+
+    .upload-title {
+      margin: 0 0 0.6rem;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+
+    .upload-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .upload-dropzone {
+      border: 2px dashed #93c5fd;
+      border-radius: 14px;
+      padding: 1.15rem 1rem;
+      background: linear-gradient(180deg, #f8fbff, #eef4ff);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+      margin-bottom: 0.8rem;
+      cursor: pointer;
+    }
+
+    .upload-dropzone:hover {
+      border-color: #3b82f6;
+      background: linear-gradient(180deg, #f3f8ff, #e8f0ff);
+    }
+
+    .upload-dropzone.drag-over {
+      border-color: #2563eb;
+      background: #dbeafe;
+      transform: translateY(-1px);
+    }
+
+    .upload-dropzone h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1rem;
+      color: #1e3a8a;
+    }
+
+    .upload-dropzone p {
+      margin: 0;
+      color: #475569;
+      font-size: 0.9rem;
+    }
+
+    .upload-file-meta {
+      margin-top: 0.65rem;
+      font-size: 0.88rem;
+      color: #0f172a;
+      font-weight: 500;
+    }
+
+    .upload-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .browse-btn {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    }
+
+    .upload-btn {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+    }
+
+    .hidden-file-input {
+      display: none;
+    }
+
+    .section-subtext {
+      margin: 0 0 0.75rem;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .either-or-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 0.2rem 0 1rem;
+    }
+
+    .either-or-divider::before,
+    .either-or-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #cbd5e1;
+    }
+
+    .either-or-divider span {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #475569;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 999px;
+      padding: 0.2rem 0.55rem;
+    }
+
+    .manual-section-title {
+      margin: 0 0 0.5rem;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f766e;
+    }
+
+    .manual-section {
+      border: 2px solid #99f6e4;
+      background: linear-gradient(180deg, #f0fdfa, #f8fafc);
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 1.1rem 0.7rem;
+      }
+
+      .container {
+        padding: 1rem;
+        border-radius: 14px;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nomination-form {
+        grid-template-columns: 1fr;
+        padding: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="header-text">
+        <h1>Employee Nomination Portal</h1>
+        <p>Capture and manage nominations in one clean editable grid.</p>
+      </div>
+      <span class="badge">Professional Edition</span>
+    </header>
+    <div id="apiStatus" class="api-status">Checking API connection...</div>
+
+    <section class="upload-section">
+      <p class="upload-title">Option 1: Upload nominations from Excel (.xlsx)</p>
+      <p class="section-subtext">Use this option if you already have nomination data in an Excel sheet.</p>
+      <div id="uploadDropzone" class="upload-dropzone" role="button" tabindex="0" aria-label="Upload Excel file">
+        <h3>Drag and drop your Excel file here</h3>
+        <p>or use the browse option below to choose a .xlsx file.</p>
+        <div id="uploadFileMeta" class="upload-file-meta">No file selected.</div>
+      </div>
+      <div class="upload-actions">
+        <button id="browseExcelBtn" class="browse-btn" type="button">Browse File</button>
+        <button id="uploadExcelBtn" class="upload-btn" type="button">Upload Excel</button>
+        <input id="excelFile" class="hidden-file-input" type="file" accept=".xlsx" />
+      </div>
+    </section>
+
+    <div class="either-or-divider"><span>OR</span></div>
+
+    <form id="nominationForm" class="nomination-form manual-section">
+      <p class="manual-section-title">Option 2: Enter nominations manually in the grid</p>
+      <p class="section-subtext">Use this option if you want to type details directly row by row.</p>
+      <div class="entry-grid-wrap">
+        <table class="entry-grid">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Employee Number</th>
+              <th>Email ID</th>
+              <th>Phone Number</th>
+              <th>Event Location</th>
+              <th>Event Name</th>
+              <th>Address</th>
+              <th>Referred By</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="entryRows"></tbody>
+        </table>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit">Submit Nomination</button>
+      </div>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Employee Number</th>
+            <th>Email ID</th>
+            <th>Phone Number</th>
+            <th>Event Location</th>
+            <th>Event Name</th>
+            <th>Address</th>
+            <th>Referred By</th>
+          </tr>
+        </thead>
+        <tbody id="nominationTableBody"></tbody>
+      </table>
+    </div>
+
+    <p class="hint">Tip: The grid is editable. Click any cell and update its value directly.</p>
+  </main>
+
+  <script>
+    const nominationForm = document.getElementById("nominationForm");
+    const entryRows = document.getElementById("entryRows");
+    const nominationTableBody = document.getElementById("nominationTableBody");
+    const apiStatus = document.getElementById("apiStatus");
+    const uploadDropzone = document.getElementById("uploadDropzone");
+    const uploadFileMeta = document.getElementById("uploadFileMeta");
+    const browseExcelBtn = document.getElementById("browseExcelBtn");
+    const excelFileInput = document.getElementById("excelFile");
+    const uploadExcelBtn = document.getElementById("uploadExcelBtn");
+    const API_ENDPOINT = "http://localhost:5000/api/nominations";
+    const API_UPLOAD_ENDPOINT = "http://localhost:5000/api/nominations/upload";
+    const API_HEALTH_ENDPOINT = "http://localhost:5000/";
+
+    async function updateApiStatus() {
+      try {
+        const response = await fetch(API_HEALTH_ENDPOINT, { method: "GET" });
+        if (!response.ok) {
+          throw new Error("Health check failed");
+        }
+        apiStatus.textContent = "API Connected: Ready to save nominations.";
+        apiStatus.className = "api-status ok";
+        return true;
+      } catch (error) {
+        apiStatus.textContent = "API Not Reachable: Start the C# API on http://localhost:5000";
+        apiStatus.className = "api-status error";
+        return false;
+      }
+    }
+
+    void updateApiStatus();
+
+    function createEntryRow(values = {}) {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td><input class="entry-input" data-field="name" type="text" placeholder="Name" value="${escapeHtml(values.name || "")}"></td>
+        <td><input class="entry-input" data-field="empNo" type="text" placeholder="Employee #" value="${escapeHtml(values.empNo || "")}"></td>
+        <td><input class="entry-input" data-field="email" type="email" placeholder="Email" value="${escapeHtml(values.email || "")}"></td>
+        <td><input class="entry-input" data-field="phone" type="tel" placeholder="Phone" value="${escapeHtml(values.phone || "")}"></td>
+        <td><input class="entry-input" data-field="eventLocation" type="text" placeholder="Event location" value="${escapeHtml(values.eventLocation || "")}"></td>
+        <td><input class="entry-input" data-field="eventName" type="text" placeholder="Event name" value="${escapeHtml(values.eventName || "")}"></td>
+        <td><input class="entry-input" data-field="address" type="text" placeholder="Address" value="${escapeHtml(values.address || "")}"></td>
+        <td><input class="entry-input" data-field="referredBy" type="text" placeholder="Referred by" value="${escapeHtml(values.referredBy || "")}"></td>
+        <td>
+          <button class="row-btn add" type="button" title="Add row">+</button>
+          <button class="row-btn remove" type="button" title="Remove row">-</button>
+        </td>
+      `;
+      return row;
+    }
+
+    function getRowData(row) {
+      const data = {};
+      for (const input of row.querySelectorAll(".entry-input")) {
+        data[input.dataset.field] = input.value.trim();
+      }
+      return data;
+    }
+
+    function appendSavedRow(data) {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td contenteditable="true">${escapeHtml(data.name)}</td>
+        <td contenteditable="true">${escapeHtml(data.empNo)}</td>
+        <td contenteditable="true">${escapeHtml(data.email)}</td>
+        <td contenteditable="true">${escapeHtml(data.phone)}</td>
+        <td contenteditable="true">${escapeHtml(data.eventLocation)}</td>
+        <td contenteditable="true">${escapeHtml(data.eventName)}</td>
+        <td contenteditable="true">${escapeHtml(data.address)}</td>
+        <td contenteditable="true">${escapeHtml(data.referredBy)}</td>
+      `;
+      nominationTableBody.appendChild(row);
+    }
+
+    entryRows.appendChild(createEntryRow());
+
+    entryRows.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) {
+        return;
+      }
+
+      const row = target.closest("tr");
+      if (!row) {
+        return;
+      }
+
+      if (target.classList.contains("add")) {
+        row.insertAdjacentElement("afterend", createEntryRow());
+      }
+
+      if (target.classList.contains("remove")) {
+        if (entryRows.children.length === 1) {
+          row.querySelectorAll(".entry-input").forEach((input) => {
+            input.value = "";
+          });
+          return;
+        }
+        row.remove();
+      }
+    });
+
+    function getSelectedExcelFile() {
+      return excelFileInput.files?.[0] ?? null;
+    }
+
+    function setSelectedFile(file) {
+      if (!file) {
+        uploadFileMeta.textContent = "No file selected.";
+        return;
+      }
+      uploadFileMeta.textContent = `Selected: ${file.name}`;
+    }
+
+    browseExcelBtn.addEventListener("click", () => {
+      excelFileInput.click();
+    });
+
+    uploadDropzone.addEventListener("click", () => {
+      excelFileInput.click();
+    });
+
+    uploadDropzone.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        excelFileInput.click();
+      }
+    });
+
+    excelFileInput.addEventListener("change", () => {
+      setSelectedFile(getSelectedExcelFile());
+    });
+
+    ["dragenter", "dragover"].forEach((eventName) => {
+      uploadDropzone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        uploadDropzone.classList.add("drag-over");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((eventName) => {
+      uploadDropzone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        uploadDropzone.classList.remove("drag-over");
+      });
+    });
+
+    uploadDropzone.addEventListener("drop", (event) => {
+      const droppedFiles = event.dataTransfer?.files;
+      if (!droppedFiles || !droppedFiles.length) {
+        return;
+      }
+
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(droppedFiles[0]);
+      excelFileInput.files = dataTransfer.files;
+      setSelectedFile(getSelectedExcelFile());
+    });
+
+    uploadExcelBtn.addEventListener("click", async () => {
+      const file = getSelectedExcelFile();
+      if (!file) {
+        alert("Please select an Excel file first.");
+        return;
+      }
+
+      if (!file.name.toLowerCase().endsWith(".xlsx")) {
+        alert("Only .xlsx files are supported.");
+        return;
+      }
+
+      try {
+        const isApiAvailable = await updateApiStatus();
+        if (!isApiAvailable) {
+          alert("API is not running. Please start the C# API first.");
+          return;
+        }
+
+        const formData = new FormData();
+        formData.append("excelFile", file);
+
+        const response = await fetch(API_UPLOAD_ENDPOINT, {
+          method: "POST",
+          body: formData
+        });
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(errorText || "Excel upload failed.");
+        }
+
+        const result = await response.json();
+        alert(`Excel uploaded successfully. Imported ${result.importedCount || 0} rows.`);
+        excelFileInput.value = "";
+        setSelectedFile(null);
+      } catch (error) {
+        alert(`Could not upload Excel file. ${error.message}`);
+        void updateApiStatus();
+      }
+    });
+
+    nominationForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const rowsData = Array.from(entryRows.querySelectorAll("tr")).map(getRowData);
+      const hasEmptyFields = rowsData.some((rowData) => Object.values(rowData).some((value) => !value));
+
+      if (!rowsData.length || hasEmptyFields) {
+        alert("Please fill all fields in each row.");
+        return;
+      }
+
+      try {
+        const isApiAvailable = await updateApiStatus();
+        if (!isApiAvailable) {
+          alert("API is not running. Please start the C# API first.");
+          return;
+        }
+
+        for (const payload of rowsData) {
+          const response = await fetch(API_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(errorText || "Failed to save nomination.");
+          }
+        }
+      } catch (error) {
+        alert(`Could not save nomination to API. ${error.message}`);
+        void updateApiStatus();
+        return;
+      }
+
+      rowsData.forEach(appendSavedRow);
+      entryRows.innerHTML = "";
+      entryRows.appendChild(createEntryRow());
+    });
+
+    function escapeHtml(value) {
+      return value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+  </script>
+</body>
+</html>
